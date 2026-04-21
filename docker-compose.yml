@@ -1,0 +1,38 @@
+services:  
+  redis:  
+    image: redis:7-alpine  
+    restart: always  
+    volumes:  
+      - redis_data:/data  
+  
+  livekit-server:  
+    image: livekit/livekit-server:latest  
+    restart: always  
+    command: --config /livekit.yaml  
+    ports:  
+      - "7880:7880"  
+      - "7881:7881"  
+      - "7882:7882/udp"  
+      - "7882:7882/tcp"  
+    volumes:  
+      - ./livekit.yaml:/livekit.yaml  
+    depends_on:  
+      - redis  
+  
+  agent:
+    build:
+      context: ./agent
+      dockerfile: Dockerfile
+    restart: always
+    env_file:
+      - ./.env
+      - ./agent/.env
+    environment:
+      - LIVEKIT_URL=ws://livekit-server:7880
+      - LIVEKIT_PUBLIC_URL=ws://localhost:7880
+      - DEBUG=livekit*
+    depends_on:
+      - livekit-server
+
+volumes:  
+  redis_data:

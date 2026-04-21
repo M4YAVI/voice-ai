@@ -1,0 +1,21 @@
+{
+  "name": "voice-ai-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch agent.ts dev",
+    "start": "bun run agent.ts start"
+  },
+  "dependencies": {
+    "@livekit/agents": "^1.2.7",
+    "@livekit/agents-plugin-google": "^1.2.7",
+    "@livekit/agents-plugin-livekit": "^1.2.8",
+    "@livekit/agents-plugin-openai": "^1.2.7",
+    "@livekit/agents-plugin-silero": "^1.2.7",
+    "@livekit/noise-cancellation-node": "^0.1.9",
+    "@livekit/rtc-node": "^0.13.25",
+    "dotenv": "^17.4.2",
+    "zod": "^4.3.6"
+  }
+}
